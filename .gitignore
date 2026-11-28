@@ -1,0 +1,9 @@
+# Originais NÃO vão para a internet (só as versões editadas em web/)
+depoimentos/*.jpg
+depoimentos/*.jpeg
+depoimentos/*.png
+depoimentos/audios/*.ogg
+depoimentos/audios/*.opus
+depoimentos/audios/*.m4a
+roteiro-video-hero.md
+.claude/

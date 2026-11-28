@@ -170,16 +170,16 @@
   .who span{color:var(--muted);font-size:14px}
 
   /* depoimentos */
-  .wall{columns:4 230px;column-gap:16px;margin-top:52px}
-  .wall button{all:unset;cursor:zoom-in;display:block;break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);transition:transform .25s}
-  .wall button:nth-child(3n+1){transform:rotate(-1.2deg)}
-  .wall button:nth-child(3n+2){transform:rotate(.9deg)}
-  .wall button:hover{transform:rotate(0) scale(1.03)}
+  .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+  .wall button{all:unset;cursor:zoom-in;display:block;aspect-ratio:9/14;border-radius:18px;overflow:hidden;background:#ECE9E0;border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+  .wall button img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .wall button.short{background:#EFEAE2}
+  .wall button.short img{object-fit:contain;object-position:top center}
+  .wall button:hover{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(0,0,0,.5)}
   .wall button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
   .wall-box{position:relative}
-  .wall-box.closed .wall{max-height:1150px;overflow:hidden}
-  .wall-box.closed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(rgba(250,248,242,0),var(--bg) 85%);pointer-events:none}
-  .more{display:flex;justify-content:center;margin-top:8px;position:relative;z-index:2}
+  .wall-box.closed .wall button:nth-child(n+9){display:none}
+  .more{display:flex;justify-content:center;margin-top:32px}
   .wall-box:not(.closed) + .more{display:none}
   .lightbox{position:fixed;inset:0;background:rgba(6,14,10,.9);display:none;place-items:center;z-index:50;padding:24px;cursor:zoom-out}
   .lightbox.open{display:grid}
@@ -241,10 +241,10 @@
     .chip .ico{width:34px;height:34px}
     .band .txt{left:7%;right:7%}
     .plan .desc{min-height:0}
-    .wall{columns:2;column-gap:10px}
-    .wall-box.closed .wall{max-height:900px}
+    .wall{grid-template-columns:1fr 1fr;gap:10px}
+    .wall-box.closed .wall button:nth-child(n+7){display:none}
     footer .wrap{flex-direction:column;text-align:center}
-    .wall button{margin-bottom:10px;border-radius:12px}
+    .wall button{border-radius:12px}
   }
 </style>
 </head>
@@ -531,6 +531,7 @@
     b.className = "reveal"; b.setAttribute("aria-label","Ampliar depoimento "+(i+1));
     b.innerHTML = '<img loading="lazy" src="depoimentos/web/'+f+'" alt="Depoimento de cliente '+(i+1)+'">';
     b.onclick = ()=>{ lb.querySelector("img").src = "depoimentos/web/"+f; lb.classList.add("open"); };
+    const im=b.querySelector("img"); im.onload=()=>{ if(im.naturalHeight/im.naturalWidth<1.25){ b.classList.add("short"); try{const c=document.createElement("canvas");c.width=c.height=1;const x=c.getContext("2d");x.drawImage(im,4,im.naturalHeight-6,1,1,0,0,1,1);const d=x.getImageData(0,0,1,1).data;b.style.background="rgb("+d[0]+","+d[1]+","+d[2]+")";}catch(e){} } };
     wall.appendChild(b);
   });
   lb.onclick = ()=>lb.classList.remove("open");

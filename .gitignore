@@ -7,3 +7,6 @@ depoimentos/audios/*.opus
 depoimentos/audios/*.m4a
 roteiro-video-hero.md
 .claude/
+
+# Pasta de edição do vídeo (bruto, projeto HyperFrames, masters): não vai para o site
+/video/

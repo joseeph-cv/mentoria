@@ -77,6 +77,16 @@
   .chip.c1{left:-34px;bottom:70px}
   .chip.c2{right:-24px;top:40px}
   .hero-photo .note{position:absolute;right:-6px;bottom:-34px;font-size:26px;transform:rotate(-6deg)}
+  .hero-photo .frame.vsl{position:relative;background:#0e0e0e}
+  .hero-photo .frame video{width:100%;height:100%;object-fit:cover;display:block}
+  .vsl-sound{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:16px 26px;font:700 17px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);animation:vslPulse 2.2s ease-in-out infinite}
+  .vsl-sound:hover{filter:brightness(1.08)}
+  .vsl-sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .vsl.playing .vsl-sound{display:none}
+  @keyframes vslPulse{0%,100%{box-shadow:0 14px 34px -10px rgba(0,0,0,.55),0 0 0 0 rgba(21,122,58,.45)}50%{box-shadow:0 14px 34px -10px rgba(0,0,0,.55),0 0 0 14px rgba(21,122,58,0)}}
+  @media (prefers-reduced-motion:reduce){.vsl-sound{animation:none}}
+  .badges{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .badges .chip{position:static}
 
   /* faixa foto escritório */
   .band{padding:0}
@@ -278,9 +288,14 @@
         <div class="proof"><span class="stars">★★★★★</span><span><b>289+ profissionais</b> aprovados com o método</span></div>
       </div>
       <div class="hero-photo">
-        <div class="frame"><img src="assets/img/joseph-perfil.jpg" alt="Joseph Santos, especialista em Recrutamento e Seleção"></div>
-        <div class="chip c1"><span class="ico"><svg width="20" height="20"><use href="#check"/></svg></span><span><strong>400+</strong>currículos trabalhados</span></div>
-        <div class="chip c2"><span class="ico"><svg width="20" height="20"><use href="#check"/></svg></span><span><strong>35</strong>aprovados no Itaú</span></div>
+        <div class="frame vsl">
+          <video id="vsl" src="assets/video/vsl.mp4" poster="assets/video/vsl-capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: Joseph Santos explica por que seu currículo está sendo filtrado"></video>
+          <button class="vsl-sound" id="vslSound" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Toque para ouvir</button>
+        </div>
+        <div class="badges">
+          <div class="chip"><span class="ico"><svg width="20" height="20"><use href="#check"/></svg></span><span><strong>400+</strong>currículos trabalhados</span></div>
+          <div class="chip"><span class="ico"><svg width="20" height="20"><use href="#check"/></svg></span><span><strong>35</strong>aprovados no Itaú</span></div>
+        </div>
         <span class="note script">bora pra próxima vaga!</span>
       </div>
     </div>
@@ -539,6 +554,17 @@
     }
   }),{threshold:.15});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  /* vídeo do topo: começa mudo em loop; o botão recomeça do início com som */
+  (function(){
+    const v=document.getElementById("vsl"), b=document.getElementById("vslSound");
+    if(!v||!b) return;
+    b.addEventListener("click",()=>{
+      v.muted=false; v.loop=false; v.currentTime=0; v.controls=true;
+      v.parentElement.classList.add("playing");
+      v.play().catch(()=>{});
+    });
+  })();
 </script>
 </body>
 </html>

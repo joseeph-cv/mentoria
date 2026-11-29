@@ -233,6 +233,15 @@
     .hero p.lead{margin-inline:auto}
     .cta-row,.proof{justify-content:center}
     .hero-photo{max-width:420px;margin-inline:auto;width:100%}
+    /* no celular o vídeo vem logo depois do título */
+    .hero .wrap{gap:0}
+    .hero-text{display:contents}
+    .hero .eyebrow{order:1;justify-self:center}
+    .hero h1{order:2}
+    .hero-photo{order:3;margin:6px auto 44px}
+    .hero p.lead{order:4}
+    .hero .cta-row{order:5}
+    .hero .proof{order:6}
     .grid-6{grid-template-columns:1fr 1fr}
     .audios{grid-template-columns:1fr}
     .dev-list{grid-template-columns:1fr}
@@ -276,7 +285,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-text">
         <span class="eyebrow"><i></i>Mentoria de Carreira</span>
         <h1>Seu perfil pronto para ser <span class="circled">aprovado<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M240 14C190 2 90 4 40 22 8 34 2 62 22 80c30 26 150 28 222 12 40-9 56-30 46-52C280 16 230 8 170 10"/></svg></span></h1>
         <p class="lead">Mentoria com um <b>especialista em Recrutamento e Seleção</b> para você parar de ser ignorado nas candidaturas e começar a ser <b>chamado para entrevistas</b>.</p>

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Tag do Google (Google Ads) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MHQ9G9FL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentoria de Carreira | Perfil Aprovado</title>
@@ -539,6 +546,7 @@
     if (viaGoogle) msg = msg.includes("Vim pelo site") ? msg.replace("Vim pelo site","Vim pelo Google") : msg.replace("Olá, Joseph!","Olá, Joseph! Vim pelo Google.");
     a.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click",()=>{ (window.dataLayer=window.dataLayer||[]).push({event:"whatsapp_click", origem: viaGoogle?"google":"site"}); });
   });
 
   const wall = document.getElementById("wall"), lb = document.getElementById("lightbox");

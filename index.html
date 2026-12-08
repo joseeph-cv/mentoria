@@ -532,8 +532,12 @@
     boxA.appendChild(el);
   });
 
+  // Visitante vindo do Google Ads: marca a mensagem para saber a origem do contato
+  const viaGoogle = /[?&](gclid|gbraid|wbraid)=|[?&]utm_source=google/i.test(location.search);
   document.querySelectorAll("[data-wa]").forEach(a=>{
-    a.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(a.dataset.wa);
+    let msg = a.dataset.wa;
+    if (viaGoogle) msg = msg.includes("Vim pelo site") ? msg.replace("Vim pelo site","Vim pelo Google") : msg.replace("Olá, Joseph!","Olá, Joseph! Vim pelo Google.");
+    a.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
   });
 
